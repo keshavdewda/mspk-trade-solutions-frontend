@@ -1,15 +1,10 @@
 import axios, { AxiosError } from "axios";
 import { LOGIN_URL } from "@/lib/external-links";
 import { clearAuthSession, getAuthExpiresAt, getAuthToken } from "@/lib/auth/session";
-
-const baseURL = process.env.NEXT_PUBLIC_API_URL;
-
-if (!baseURL) {
-  throw new Error("Missing NEXT_PUBLIC_API_URL. Set it in .env.local.");
-}
+import { API_BASE_URL } from "@/services/http/config";
 
 const apiClient = axios.create({
-  baseURL,
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

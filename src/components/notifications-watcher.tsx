@@ -7,6 +7,7 @@ import { getNotifications } from '@/services/notifications/notification.service'
 import type { NotificationItem, NotificationListResponse } from '@/services/notifications/notification.types';
 import { clearAuthSession, getAuthExpiresAt, getAuthToken } from '@/lib/auth/session';
 import { LOGIN_URL } from '@/lib/external-links';
+import { API_BASE_URL } from '@/services/http/config';
 
 const LAST_SEEN_AT_KEY = 'mspk_notifications_last_seen_at_v1';
 const SEEN_IDS_KEY = 'mspk_notifications_seen_ids_v1';
@@ -59,12 +60,7 @@ function getCreatedAtMs(item: NotificationItem): number | null {
 }
 
 function getNotificationSocketUrl(token: string): string {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL;
-  if (!apiBase) {
-    throw new Error('Missing NEXT_PUBLIC_API_URL');
-  }
-
-  const base = apiBase.replace(/\/v1\/?$/, '');
+  const base = API_BASE_URL.replace(/\/v1\/?$/, '');
   const wsProtocol = base.startsWith('https://') ? 'wss://' : 'ws://';
   const host = base.replace(/^https?:\/\//, '').replace(/\/$/, '');
   return `${wsProtocol}${host}/?token=${encodeURIComponent(token)}`;
@@ -266,12 +262,7 @@ export function NotificationsWatcher() {
     const connect = () => {
       if (closedByEffect) return;
 
-      let socketUrl = '';
-      try {
-        socketUrl = getNotificationSocketUrl(token);
-      } catch {
-        return;
-      }
+      const socketUrl = getNotificationSocketUrl(token);
 
       const socket = new WebSocket(socketUrl);
       socketRef.current = socket;

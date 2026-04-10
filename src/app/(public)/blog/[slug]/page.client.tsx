@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Head from "next/head";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import { Calendar, Tag } from "lucide-react";
 import { useBlogQuery } from "@/services/blogs/blog.hooks";
@@ -64,7 +65,7 @@ export default function BlogDetailsPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,hsl(var(--primary)/0.18),transparent_55%)]" />
         <div className="relative mx-auto w-full max-w-5xl px-6 pt-24 pb-10 space-y-6">
           <Link href="/blog" className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            ← Back to blogs
+            Back to blogs
           </Link>
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{data.title}</h1>
           <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
@@ -80,11 +81,16 @@ export default function BlogDetailsPage() {
       <div className="mx-auto w-full max-w-5xl px-6 pb-16 space-y-8">
         <div className="rounded-[28px] overflow-hidden border border-border/60 bg-card/70 shadow-[0_20px_60px_rgba(15,23,42,0.15)]">
           {resolveMedia(data.heroImage) ? (
-            <img
-              src={resolveMedia(data.heroImage)}
-              alt={data.title}
-              className="h-[320px] w-full object-cover object-center"
-            />
+            <div className="relative h-[320px] w-full">
+              <Image
+                src={resolveMedia(data.heroImage)}
+                alt={data.title}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 1200px"
+                priority
+              />
+            </div>
           ) : (
             <div className="h-[320px] w-full bg-gradient-to-br from-slate-900 via-slate-700 to-slate-500" />
           )}

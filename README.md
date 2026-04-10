@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# MSPK Trade Solutions (Frontend)
 
-## Getting Started
+⭐ Real Client Project | Frontend Showcase
 
-First, run the development server:
+Frontend repository for the MSPK Trade Solutions trading platform.
+Built for real-world trading workflows with a performance-focused and scalable frontend architecture.
+
+## Live Project
+
+Production URL:  
+👉 https://www.mspktradesolutions.com/
+
+This is the live production version of the MSPK Trade Solutions platform.
+
+## Real-World Project Note
+
+This project is part of a real client-based trading platform currently used by active traders.
+
+The live platform delivers real-time trading signals, structured execution, and risk-managed strategies.  
+It supports multiple markets including indices, forex, commodities, and crypto.
+
+## ✨ Features
+
+- Modern, responsive frontend built for desktop and mobile trading workflows
+- Real-time signal-focused UI with clear visual hierarchy for fast decision-making
+- Structured pages for market insights, plans, blog content, and contact flows
+- Clean, component-driven architecture for scalability and easy maintenance
+- Optimized user experience with smooth navigation and interactive sections
+- Integration-ready frontend designed to connect securely with private backend APIs
+
+## 📸 Screenshots
+
+Below are some UI previews of the MSPK Trade Solutions frontend:
+
+### 🏠 Home Page
+A clean landing experience introducing the platform and key value proposition.
+![Home](./screenshots/01-home.png)
+
+### ✨ Animation
+Intro animation experience that showcases the platform branding and style.
+![Animation](./screenshots/02-animation.png)
+
+### 📈 Market Dashboard
+Real-time market-focused interface designed for fast signal consumption.
+![Market](./screenshots/03-market.png)
+
+### 💳 Plans Page
+Pricing and subscription options presented with clear plan comparisons.
+![Plans](./screenshots/04-plans.png)
+
+### 📰 Blog Section
+Research, updates, and educational content for active traders.
+![Blog](./screenshots/05-blog.png)
+
+### ℹ️ About Page
+Overview of the platform mission, credibility, and trading approach.
+![About](./screenshots/06-about.png)
+
+### 📬 Contact Page
+Simple contact interface for support and business inquiries.
+![Contact](./screenshots/07-contact.png)
+
+### 🚀 Get Started
+Quick onboarding page to help users begin with the platform journey.
+![Get Started](./screenshots/08-get-started.png)
+
+## 🔒 Security Note
+
+This repository contains only the frontend (client-side) version.
+
+The backend and admin dashboard are not included due to:
+- Security reasons
+- Protection of API keys and business logic
+- Proprietary trading algorithms
+
+## Tech Stack
+
+### Frontend
+
+- Next.js
+- Tailwind CSS
+
+### Backend (Private)
+
+- Node.js
+- MongoDB
+
+## Why Backend Is Not Public
+
+The private backend includes:
+- Real trading signal logic
+- Authentication and authorization system
+- Database with sensitive user data
+- Payment/subscription handling (where applicable)
+
+For security and client confidentiality, these components are kept private.
+
+## For Recruiters and Developers
+
+This repository demonstrates:
+- Frontend development skills
+- UI/UX design for trading dashboards
+- Integration-ready architecture
+
+For full system demonstration or collaboration inquiries, feel free to connect.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Demo mode (no `.env.local` required)
 
-## Learn More
+This project can run without any environment variables.
 
-To learn more about Next.js, take a look at the following resources:
+If `NEXT_PUBLIC_API_URL` is not set, the app automatically runs in demo mode and uses:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`https://jsonplaceholder.typicode.com`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+In demo mode, the app logs:
 
-## Deploy on Vercel
+`Running in demo mode`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This makes the frontend bootable for GitHub demos and local preview without private backend access.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Optional `.env.local` for full functionality
+
+To connect the frontend to your real backend, create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=https://your-api-domain.com/v1
+```
+
+Then restart the dev server.
+
+## Author
+
+Developed by **Keshav Dewda**  
+Real Client Project | Web Developer + AI Integration

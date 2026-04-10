@@ -7,111 +7,114 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TRIAL_URL } from "@/lib/external-links";
 
-export default function HeroSection() {
-    const heroRightImage =
-        "https://images.unsplash.com/photo-1612461313144-fc1676a1bf17?q=80&w=1102&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
+const HERO_RIGHT_IMAGE =
+    "https://images.unsplash.com/photo-1612461313144-fc1676a1bf17?q=80&w=1102&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
 
-    const taglines = [
-        "Institutional playbooks. Retail clarity.",
-        "Verified structure. Confident execution.",
-        "Live signals. Disciplined entries.",
-        "Precision in, protected out.",
-    ];
-    const chipColors = [
-        "from-blue-500/20 to-blue-500/5 border-blue-500/30",
-        "from-emerald-500/20 to-emerald-500/5 border-emerald-500/30",
-        "from-cyan-500/20 to-cyan-500/5 border-cyan-500/30",
-        "from-purple-500/20 to-purple-500/5 border-purple-500/30",
-        "from-amber-500/20 to-amber-500/5 border-amber-500/30",
-        "from-indigo-500/20 to-indigo-500/5 border-indigo-500/30",
-        "from-pink-500/20 to-pink-500/5 border-pink-500/30",
-        "from-teal-500/20 to-teal-500/5 border-teal-500/30",
-        "from-orange-500/20 to-orange-500/5 border-orange-500/30",
-        "from-primary/20 to-primary/5 border-primary/30",
-    ];
-    const row1Items = [
-        "Nifty 50",
-        "Bank Nifty",
-        "BSE Sensex",
-        "Fin Nifty",
-        "Nifty IT",
-        "Nifty Auto",
-        "Nifty Pharma",
-        "Nifty FMCG",
-        "Nifty Metal",
-        "Nifty PSU Bank",
-        "Nifty Realty",
-        "Nifty Energy",
-        "India VIX",
-        "USD/INR",
-        "Forex Majors",
-        "COMEX Gold",
-        "COMEX Silver",
-        "Crude Oil",
-        "BTC/USDT",
-        "ETH/USDT",
-    ];
-    const row2Items = [
-        "EUR/USD",
-        "GBP/USD",
-        "USD/JPY",
-        "AUD/USD",
-        "Forex Minors",
-        "Gold Spot",
-        "Silver Spot",
-        "Natural Gas",
-        "Brent Crude",
-        "MCX Gold",
-        "MCX Silver",
-        "MCX Crude",
-        "Nifty Midcap",
-        "Nifty Smallcap",
-        "Nifty Next 50",
-        "Nifty 500",
-        "Bankex",
-        "Crypto Alt Index",
-        "SOL/USDT",
-        "XRP/USDT",
-    ];
+const TAGLINES = [
+    "Institutional playbooks. Retail clarity.",
+    "Verified structure. Confident execution.",
+    "Live signals. Disciplined entries.",
+    "Precision in, protected out.",
+];
 
+const CHIP_COLORS = [
+    "from-blue-500/20 to-blue-500/5 border-blue-500/30",
+    "from-emerald-500/20 to-emerald-500/5 border-emerald-500/30",
+    "from-cyan-500/20 to-cyan-500/5 border-cyan-500/30",
+    "from-purple-500/20 to-purple-500/5 border-purple-500/30",
+    "from-amber-500/20 to-amber-500/5 border-amber-500/30",
+    "from-indigo-500/20 to-indigo-500/5 border-indigo-500/30",
+    "from-pink-500/20 to-pink-500/5 border-pink-500/30",
+    "from-teal-500/20 to-teal-500/5 border-teal-500/30",
+    "from-orange-500/20 to-orange-500/5 border-orange-500/30",
+    "from-primary/20 to-primary/5 border-primary/30",
+];
+
+const ROW_1_ITEMS = [
+    "Nifty 50",
+    "Bank Nifty",
+    "BSE Sensex",
+    "Fin Nifty",
+    "Nifty IT",
+    "Nifty Auto",
+    "Nifty Pharma",
+    "Nifty FMCG",
+    "Nifty Metal",
+    "Nifty PSU Bank",
+    "Nifty Realty",
+    "Nifty Energy",
+    "India VIX",
+    "USD/INR",
+    "Forex Majors",
+    "COMEX Gold",
+    "COMEX Silver",
+    "Crude Oil",
+    "BTC/USDT",
+    "ETH/USDT",
+];
+
+const ROW_2_ITEMS = [
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY",
+    "AUD/USD",
+    "Forex Minors",
+    "Gold Spot",
+    "Silver Spot",
+    "Natural Gas",
+    "Brent Crude",
+    "MCX Gold",
+    "MCX Silver",
+    "MCX Crude",
+    "Nifty Midcap",
+    "Nifty Smallcap",
+    "Nifty Next 50",
+    "Nifty 500",
+    "Bankex",
+    "Crypto Alt Index",
+    "SOL/USDT",
+    "XRP/USDT",
+];
+
+function HeroTypewriter() {
     const [taglineIndex, setTaglineIndex] = useState(0);
     const [displayText, setDisplayText] = useState("");
     const [charIndex, setCharIndex] = useState(0);
     const [isDeleting, setIsDeleting] = useState(false);
 
     useEffect(() => {
-        const current = taglines[taglineIndex];
-
+        const current = TAGLINES[taglineIndex];
         let timeout: ReturnType<typeof setTimeout>;
 
         if (!isDeleting && charIndex < current.length) {
-            // typing forward
             timeout = setTimeout(() => {
                 setDisplayText(current.slice(0, charIndex + 1));
                 setCharIndex((prev) => prev + 1);
             }, 45);
-        }
-        else if (!isDeleting && charIndex === current.length) {
-            // pause at full text
+        } else if (!isDeleting && charIndex === current.length) {
             timeout = setTimeout(() => setIsDeleting(true), 1600);
-        }
-        else if (isDeleting && charIndex > 0) {
-            // deleting backward
+        } else if (isDeleting && charIndex > 0) {
             timeout = setTimeout(() => {
                 setDisplayText(current.slice(0, charIndex - 1));
                 setCharIndex((prev) => prev - 1);
             }, 25);
-        }
-        else if (isDeleting && charIndex === 0) {
-            // move to next sentence
+        } else if (isDeleting && charIndex === 0) {
             setIsDeleting(false);
-            setTaglineIndex((prev) => (prev + 1) % taglines.length);
+            setTaglineIndex((prev) => (prev + 1) % TAGLINES.length);
         }
 
         return () => clearTimeout(timeout);
     }, [charIndex, isDeleting, taglineIndex]);
 
+    return (
+        <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
+            {displayText}
+            <span className="text-blue-600 dark:text-blue-400 animate-pulse">|</span>
+        </span>
+    );
+}
 
+export default function HeroSection() {
     return (
         <section className="relative pt-14 pb-12 md:pb-20 overflow-hidden">
 
@@ -153,10 +156,7 @@ export default function HeroSection() {
                                 <Zap className="h-5 w-5 text-primary animate-pulse shrink-0 mt-[2px]" />
 
                                 {/* JS TYPEWRITER TEXT */}
-                                <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-                                    {displayText}
-                                    <span className="text-blue-600 dark:text-blue-400 animate-pulse">|</span>
-                                </span>
+                                <HeroTypewriter />
 
                             </span>
 
@@ -204,7 +204,7 @@ export default function HeroSection() {
                 <div
                     className="relative hidden lg:block h-[600px] w-[200%] ml-auto -mr-[1rem] -translate-x-[24vw] overflow-hidden bg-cover bg-center brightness-[1.05] contrast-[1.02] saturate-[1.05] dark:brightness-[1.22] dark:contrast-[0.96] dark:saturate-[1.08] after:absolute after:inset-0 after:bg-gradient-to-l after:from-primary/20 after:via-transparent after:to-transparent after:content-[''] pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-background)]"
                     style={{
-                        backgroundImage: `url("${heroRightImage}")`,
+                        backgroundImage: `url("${HERO_RIGHT_IMAGE}")`,
                         backgroundPosition: "20% center",
                         WebkitMaskImage:
                             "linear-gradient(90deg, transparent 0%, transparent 12%, rgba(0,0,0,0.55) 38%, black 60%)",
@@ -265,9 +265,9 @@ export default function HeroSection() {
                                         {/* GROUP 1 */}
                                         <div className="flex gap-3 pr-3">
                                             {[
-                                                ...row1Items.map((label, i) => ({
+                                                ...ROW_1_ITEMS.map((label, i) => ({
                                                     label,
-                                                    color: chipColors[i % chipColors.length],
+                                                    color: CHIP_COLORS[i % CHIP_COLORS.length],
                                                 })),
                                             ].map((item, i) => (
                                                 <div
@@ -282,9 +282,9 @@ export default function HeroSection() {
                                         {/* GROUP 2 (clone SAME order -> seamless) */}
                                         <div className="flex gap-3">
                                             {[
-                                                ...row1Items.map((label, i) => ({
+                                                ...ROW_1_ITEMS.map((label, i) => ({
                                                     label,
-                                                    color: chipColors[i % chipColors.length],
+                                                    color: CHIP_COLORS[i % CHIP_COLORS.length],
                                                 })),
                                             ].map((item, i) => (
                                                 <div
@@ -306,9 +306,9 @@ export default function HeroSection() {
                                         {/* GROUP 1 */}
                                         <div className="flex gap-3 pr-3">
                                             {[
-                                                ...row2Items.map((label, i) => ({
+                                                ...ROW_2_ITEMS.map((label, i) => ({
                                                     label,
-                                                    color: chipColors[(i + 3) % chipColors.length],
+                                                    color: CHIP_COLORS[(i + 3) % CHIP_COLORS.length],
                                                 })),
                                             ].map((item, i) => (
                                                 <div
@@ -323,9 +323,9 @@ export default function HeroSection() {
                                         {/* GROUP 2 */}
                                         <div className="flex gap-3">
                                             {[
-                                                ...row2Items.map((label, i) => ({
+                                                ...ROW_2_ITEMS.map((label, i) => ({
                                                     label,
-                                                    color: chipColors[(i + 3) % chipColors.length],
+                                                    color: CHIP_COLORS[(i + 3) % CHIP_COLORS.length],
                                                 })),
                                             ].map((item, i) => (
                                                 <div

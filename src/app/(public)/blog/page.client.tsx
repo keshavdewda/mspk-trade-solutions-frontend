@@ -2,8 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Calendar, ChevronLeft, ChevronRight, Tag, ArrowUpRight } from "lucide-react";
 import { useBlogsQuery } from "@/services/blogs/blog.hooks";
+import { IS_DEMO_MODE } from "@/services/http/config";
 
 const resolveMedia = (path?: string | null) => {
   if (!path) return "";
@@ -24,7 +26,8 @@ const formatDate = (value?: string) => {
 export default function BlogPage() {
   const [page, setPage] = useState(1);
   const limit = 10;
-  const { data, isFetching } = useBlogsQuery({ status: "published", page, limit });
+  const queryPage = IS_DEMO_MODE ? 1 : page;
+  const { data, isFetching } = useBlogsQuery({ status: "published", page: queryPage, limit });
 
   const blogs = data?.results ?? [];
   const totalPages = data?.totalPages ?? 1;
@@ -33,6 +36,7 @@ export default function BlogPage() {
   const gridItems = useMemo(() => blogs.slice(1), [blogs]);
 
   useEffect(() => {
+    if (IS_DEMO_MODE) return;
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   }, [page]);
 
@@ -59,10 +63,13 @@ export default function BlogPage() {
               <div className="relative min-h-[240px] lg:min-h-[360px] overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/10 to-transparent z-10" />
                 {resolveMedia(featured.heroImage) ? (
-                  <img
+                  <Image
                     src={resolveMedia(featured.heroImage)}
                     alt={featured.title}
+                    fill
                     className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.04]"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    priority
                   />
                 ) : (
                   <div className="h-full w-full bg-gradient-to-br from-slate-900 via-slate-700 to-slate-500" />
@@ -117,10 +124,13 @@ export default function BlogPage() {
                     <div className="rounded-[28px] border border-border/60 bg-card/75 overflow-hidden">
                     <div className={`relative ${heightClass} overflow-hidden`}>
                       {resolveMedia(blog.heroImage) ? (
-                        <img
+                        <Image
                           src={resolveMedia(blog.heroImage)}
                           alt={blog.title}
+                          fill
                           className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.05]"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          loading="lazy"
                         />
                       ) : (
                         <div className="h-full w-full bg-gradient-to-br from-slate-900 via-slate-700 to-slate-500" />
@@ -159,25 +169,27 @@ export default function BlogPage() {
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-between rounded-2xl border border-border/60 bg-card/60 px-4 py-3 text-sm text-muted-foreground">
-          <button
-            onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-            disabled={page <= 1 || isFetching}
-            className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-50"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            Prev
-          </button>
-          <span className="text-xs uppercase tracking-[0.3em]">Page {page} / {totalPages}</span>
-          <button
-            onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-            disabled={page >= totalPages || isFetching}
-            className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-50"
-          >
-            Next
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+        {!IS_DEMO_MODE && totalPages > 1 ? (
+          <div className="mt-10 flex items-center justify-between rounded-2xl border border-border/60 bg-card/60 px-4 py-3 text-sm text-muted-foreground">
+            <button
+              onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+              disabled={page <= 1 || isFetching}
+              className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-50"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Prev
+            </button>
+            <span className="text-xs uppercase tracking-[0.3em]">Page {page} / {totalPages}</span>
+            <button
+              onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+              disabled={page >= totalPages || isFetching}
+              className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-50"
+            >
+              Next
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );
