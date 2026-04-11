@@ -3,7 +3,8 @@
 ⭐ Real Client Project | Frontend Showcase
 
 Frontend repository for the MSPK Trade Solutions trading platform.
-Built for real-world trading workflows with a performance-focused and scalable frontend architecture.
+
+🚀 Production-ready frontend built for real users and real trading workflows, designed with a performance-focused and scalable architecture.
 
 ## Live Project
 
@@ -11,6 +12,17 @@ Production URL:
 👉 https://www.mspktradesolutions.com/
 
 This is the live production version of the MSPK Trade Solutions platform.
+
+## ⚠️ Demo Notice
+
+This frontend showcase is connected to a live production system.
+
+- **Get Started** → https://user.mspktradesolutions.com/trial  
+- **Log In** → https://user.mspktradesolutions.com/login
+
+These redirects are part of the original client workflow and lead to the live application.
+
+👉 For demo purposes, explore the UI without using these actions.
 
 ## Real-World Project Note
 
@@ -115,7 +127,7 @@ Open `http://localhost:3000` in your browser.
 
 ## Environment Variables
 
-### Demo mode (no `.env.local` required)
+### Demo Mode (no `.env.local` required)
 
 This project can run without any environment variables.
 
@@ -127,9 +139,9 @@ In demo mode, the app logs:
 
 `Running in demo mode`
 
-This makes the frontend bootable for GitHub demos and local preview without private backend access.
+This ensures the frontend remains bootable for GitHub demos and local preview without requiring private backend access.
 
-### Optional `.env.local` for full functionality
+### Optional `.env.local` (full functionality)
 
 To connect the frontend to your real backend, create a `.env.local` file in the project root:
 
@@ -143,3 +155,5 @@ Then restart the dev server.
 
 Developed by **Keshav Dewda**  
 Real Client Project | Web Developer + AI Integration
+
+📩 Open to freelance and full-time opportunities.

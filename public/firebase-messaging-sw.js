@@ -4,29 +4,45 @@ importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-com
 
 let messagingInitialized = false;
 
+function hasFirebaseConfig(config) {
+  if (!config || typeof config !== "object") return false;
+  const requiredKeys = ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId"];
+  return requiredKeys.every((key) => {
+    const value = config[key];
+    return typeof value === "string" && value.trim() && !value.startsWith("demo-");
+  });
+}
+
 async function initMessaging() {
   if (messagingInitialized) return;
 
-  const response = await fetch("/firebase-config.json", { cache: "no-store" });
-  const firebaseConfig = await response.json();
+  try {
+    const response = await fetch("/firebase-config.json", { cache: "no-store" });
+    if (!response.ok) return;
 
-  if (!firebase.apps.length) {
-    firebase.initializeApp(firebaseConfig);
+    const firebaseConfig = await response.json();
+    if (!hasFirebaseConfig(firebaseConfig)) return;
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const messaging = firebase.messaging();
+    messaging.onBackgroundMessage((payload) => {
+      const title = payload?.notification?.title || "New Notification";
+      const options = {
+        body: payload?.notification?.body,
+        icon: payload?.notification?.icon || "/logo.jpg",
+        badge: "/logo.jpg",
+        data: payload?.data || {},
+      };
+      self.registration.showNotification(title, options);
+    });
+
+    messagingInitialized = true;
+  } catch {
+    // Keep service worker functional even when Firebase config is unavailable in demo/public builds.
   }
-
-  const messaging = firebase.messaging();
-  messaging.onBackgroundMessage((payload) => {
-    const title = payload?.notification?.title || "New Notification";
-    const options = {
-      body: payload?.notification?.body,
-      icon: payload?.notification?.icon || "/logo.jpg",
-      badge: "/logo.jpg",
-      data: payload?.data || {},
-    };
-    self.registration.showNotification(title, options);
-  });
-
-  messagingInitialized = true;
 }
 
 self.addEventListener("install", () => {
