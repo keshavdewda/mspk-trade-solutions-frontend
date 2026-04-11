@@ -149,11 +149,19 @@ To connect the frontend to your real backend, create a `.env.local` file in the 
 NEXT_PUBLIC_API_URL=https://your-api-domain.com/v1
 ```
 
-Then restart the dev server.
+👨‍💻 Author
 
-## Author
-
-Developed by **Keshav Dewda**  
+Developed by Keshav Dewda
 Real Client Project | Web Developer + AI Integration
 
-📩 Open to freelance and full-time opportunities.
+📩 Open to freelance and full-time opportunities
+
+📞 Contact Me
+
+If you like this project and want to work with me, feel free to reach out:
+
+📧 Email: keshavdewda002@gmail.com
+📱 Phone / WhatsApp: +91 7999450851
+💼 LinkedIn: https://www.linkedin.com/in/keshav-dewda-0a8104362/
+
+I’m available for freelance projects, collaborations, and frontend development work.
